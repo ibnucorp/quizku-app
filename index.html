@@ -62,6 +62,7 @@
                 <th>Profil Singkat</th>
                 <th>Harga</th>
                 <th>Poin</th>
+				<th>Link</th>
               </tr>
             </thead>
             <tbody id="scoreTableBody"></tbody>
@@ -80,13 +81,15 @@
         price: "Rp873.080",
         summary: "720p Native, Android 14, RAM 1GB/8GB, 300 ANSI, Electronic Focus & Auto Keystone, HDMI, USB, Wi-Fi 6, BT 5.0, speaker 2x3W, garansi 3 bulan.",
         desc: "Pilihan paling ekonomis di bawah Rp900 ribuan yang sudah dilengkapi fokus elektrik via remote, port HDMI, Wi-Fi 6, speaker ganda, dan bobot ringan 0,8 kg."
-      },
+		link: "https://tk.tokopedia.com/ZSsQqE2yj/"
+	  },
       P2: {
         name: "ZENISKY MAX M10",
         priceNum: 936033,
         price: "Rp936.033",
         summary: "720p Native, Android 13, RAM 2GB/16GB, 450 ANSI, Electric Focus, Keystone Vertikal & Horizontal ±30°, 2x USB (tanpa HDMI), speaker 5W, garansi 1 tahun.",
         desc: "Paling ngebut dan fleksibel di bawah Rp1 juta berkat RAM 2GB/16GB, kecerahan tinggi 450 ANSI, koreksi layar menyamping (horizontal), serta garansi 1 tahun (catatan: tanpa port HDMI)."
+		link: "https://tk.tokopedia.com/ZSsQqHyqg/"
       },
       P3: {
         name: "ZENISKY MAX M15",
@@ -94,6 +97,7 @@
         price: "Rp958.548",
         summary: "720p Native, Android 14, RAM 1GB/8GB, 450 ANSI, Throw Ratio 0.9:1, Auto Keystone, Manual Focus, HDMI, USB, Wi-Fi 6, BT 5.4, speaker 3W, garansi 1 tahun.",
         desc: "Solusi terbaik untuk kamar kos atau kamar tidur sempit karena rasio tembak dekat (0.9:1) sudah menghasilkan layar besar dan terang 450 ANSI lengkap dengan port HDMI."
+		link: "https://tk.tokopedia.com/ZSsQqfprS/"
       },
       P4: {
         name: "Eroc Magic Pro",
@@ -101,13 +105,15 @@
         price: "Rp999.000",
         summary: "720p Native, Android 9 (AOSP), RAM 1GB/8GB, 250 ANSI, Electric Focus & Keystone, HDMI, Wi-Fi 2.4G, BT 5.0, Netflix/YouTube resmi, garansi 1 tahun.",
         desc: "Paling aman untuk pemula yang tidak mau pusing setting aplikasi karena merek resmi dengan dukungan Netflix & YouTube stabil serta garansi 1 tahun."
+		link: "https://tk.tokopedia.com/ZSsQqc634/"
       },
       P5: {
-        name: "RD-880 (Cinex Go Series)",
+        name: "Aukey RD-880",
         priceNum: 1189000,
         price: "Rp1.189.000",
         summary: "720p Native, non-smart/multimedia player (1x HDMI, 2x USB, Audio Out), 160 ANSI, Throw Ratio 1.25:1, bobot 1,1 kg, garansi 2 tahun.",
         desc: "Cocok bagi pengguna yang tidak butuh sistem Android bawaan dan mengutamakan garansi terpanjang (2 tahun) untuk memutar media dari laptop HDMI atau harddisk/flashdisk hingga 1TB."
+		link: "https://tk.tokopedia.com/ZSsQqEAh3/"
       },
       P6: {
         name: "XGODY Gimbal A1",
@@ -115,6 +121,7 @@
         price: "Rp1.195.080",
         summary: "720p Native, Android 14, RAM 1GB/16GB, 400 ANSI, kontras 20.000:1, dudukan gimbal putar, Wi-Fi 6, BT 5.4, speaker stereo 2x5W, garansi 3 bulan.",
         desc: "Unggul untuk sensasi nonton sinematik berkat rasio kontras tinggi 20.000:1, speaker stereo lantang 10W, umur lampu 50.000 jam, dan dudukan gimbal yang mudah diarahkan ke plafon."
+		link: "https://tk.tokopedia.com/ZSsQb1LC3/"
       },
       P7: {
         name: "ZENISKY SUPER S20",
@@ -122,6 +129,7 @@
         price: "Rp1.234.548",
         summary: "1080p Full HD Native, Android 14, RAM 1GB/8GB, 450 ANSI, Throw Ratio 0.8:1, Auto Focus & Auto Keystone, HDMI, USB, Wi-Fi 6, BT 5.4, garansi 1 tahun.",
         desc: "Spesifikasi visual paling tajam di daftar ini karena sudah 1080p Full HD asli, punya Auto Focus otomatis penuh, jarak tembak super dekat (0.8:1), serta kecerahan 450 ANSI."
+		link: "https://tk.tokopedia.com/ZSsQqKs8M/"
       }
     };
 
@@ -274,10 +282,13 @@
       const tbody = document.getElementById("scoreTableBody");
       tbody.innerHTML = sortedByPrice.map((key) => `
         <tr class="${key === bestKey ? "font-semibold bg-success/10" : ""}">
-          <td class="whitespace-nowrap">${units[key].name}</td>
+          <td class="whitespace-nowrap"><a href="${gfg}">${units[key].name}</a></td>
           <td>${units[key].summary}</td>
           <td class="whitespace-nowrap">${units[key].price}</td>
           <td class="whitespace-nowrap">${totals[key]} pts</td>
+		  <td class="whitespace-nowrap">
+			<a href="${units[key].link}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-outline btn-primary">Buka</a>
+			</td>
         </tr>
       `).join("");
 
