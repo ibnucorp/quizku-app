@@ -282,7 +282,7 @@
       const tbody = document.getElementById("scoreTableBody");
       tbody.innerHTML = sortedByPrice.map((key) => `
         <tr class="${key === bestKey ? "font-semibold bg-success/10" : ""}">
-          <td class="whitespace-nowrap"><a href="${gfg}">${units[key].name}</a></td>
+          <td class="whitespace-nowrap">${units[key].name}</td>
           <td>${units[key].summary}</td>
           <td class="whitespace-nowrap">${units[key].price}</td>
           <td class="whitespace-nowrap">${totals[key]} pts</td>
