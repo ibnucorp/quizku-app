@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Pemilih Proyektor Mini Android</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-200 min-h-screen py-8 px-4">
+  <div class="max-w-3xl mx-auto space-y-6">
+    <!-- Header -->
+    <div class="card bg-base-100 shadow-sm border border-base-300">
+      <div class="card-body">
+        <div class="badge badge-primary badge-outline w-fit">Kuis Interaktif • GitHub Pages</div>
+        <h1 class="text-2xl sm:text-3xl font-bold mt-1">Pilih Proyektor Mini Android yang Paling Pas</h1>
+        <p class="text-sm sm:text-base text-base-content/75">
+          Jawab 7 pertanyaan singkat berikut untuk menemukan profil unit proyektor mini Android (di bawah Rp1 jutaan hingga sedikit di atasnya) yang paling sesuai dengan kebutuhan pemakaian harianmu.
+        </p>
+        <div class="pt-2">
+          <div class="flex justify-between text-xs font-medium mb-1">
+            <span>Progres Jawaban</span>
+            <span id="progressText">0 / 7 Terjawab</span>
+          </div>
+          <progress id="progressBar" class="progress progress-primary w-full" value="0" max="7"></progress>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Container -->
+    <form id="quizForm" class="space-y-4"></form>
+
+    <!-- Action Bar -->
+    <div class="flex flex-wrap gap-3 justify-end">
+      <button type="button" id="resetBtn" class="btn btn-ghost">Reset Jawaban</button>
+      <button type="button" id="submitBtn" class="btn btn-primary" disabled>Lihat Rekomendasi Unit</button>
+    </div>
+
+    <!-- Result Card -->
+    <div id="resultSection" class="hidden card bg-base-100 shadow-md border-2 border-primary">
+      <div class="card-body space-y-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <div class="badge badge-success text-white mb-1">Rekomendasi Terbaik</div>
+            <h2 id="winnerTitle" class="text-2xl font-bold"></h2>
+          </div>
+          <div class="stat bg-base-200 rounded-box py-2 px-4 w-fit">
+            <div class="stat-title text-xs">Poin Kecocokan</div>
+            <div id="winnerScore" class="stat-value text-xl text-primary"></div>
+          </div>
+        </div>
+
+        <p id="winnerDesc" class="text-sm sm:text-base text-base-content/85"></p>
+
+        <div class="divider my-1">Ringkasan Poin Semua Unit</div>
+
+        <div class="overflow-x-auto">
+          <table class="table table-zebra table-sm">
+            <thead>
+              <tr>
+                <th>Kode Unit</th>
+                <th>Profil Singkat</th>
+                <th>Kisaran Harga</th>
+                <th>Poin</th>
+              </tr>
+            </thead>
+            <tbody id="scoreTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const units = {
+      A: {
+        name: "Unit A — Performa Ngebut, Terang & Fleksibel",
+        price: "± Rp936 rb",
+        summary: "Android 13, RAM 2GB / ROM 16GB, 450 ANSI, Electric Focus, Auto Keystone Vertikal & Horizontal, 2x USB (tanpa port HDMI), garansi 1 tahun.",
+        desc: "Paling pas kalau kamu ingin navigasi menu lancar (RAM 2GB), gambar terang di kamar kurang gelap, bisa ditaruh menyamping dari samping kasur, dan tidak butuh colokan kabel HDMI."
+      },
+      B: {
+        name: "Unit B — Praktis & Aplikasi Streaming Stabil",
+        price: "± Rp999 rb",
+        summary: "Android 9, RAM 1GB / ROM 8GB, 250 ANSI, Electric Focus & Keystone, HDMI, Wi-Fi 2.4G, BT 5.0, garansi 1 tahun.",
+        desc: "Cocok buat pemula yang ingin pengalaman streaming bawaan langsung berjalan mulus tanpa ribet utak-atik pengaturan, dengan dukungan garansi 1 tahun."
+      },
+      C: {
+        name: "Unit C — Jarak Tembak Pendek (Kamar Sempit)",
+        price: "± Rp958 rb",
+        summary: "Android 14, RAM 1GB / ROM 8GB, 450 ANSI, Throw Ratio 0.9:1, Auto Keystone, Manual Focus, HDMI, Wi-Fi 6, BT 5.4, garansi 1 tahun.",
+        desc: "Pilihan tepat untuk kamar tidur atau kamar kos sempit karena jarak dekat ke dinding sudah bisa menghasilkan layar lebar, terang, dan punya port HDMI."
+      },
+      D: {
+        name: "Unit D — Ekonomis dengan Electric Focus & HDMI",
+        price: "± Rp873 rb",
+        summary: "Android 14, RAM 1GB / ROM 8GB, 300 ANSI, Electronic Focus & Auto Keystone, HDMI, USB, Wi-Fi 6, BT 5.0, speaker 2x3W, garansi 3 bulan.",
+        desc: "Menarik untuk anggaran paling hemat di bawah Rp900 ribuan namun tetap menyediakan fokus via remote, port HDMI, bodi ringan (0,8 kg), dan speaker ganda."
+      },
+      E: {
+        name: "Unit E — Kontras Tinggi & Audio Stereo Lantang",
+        price: "± Rp1,195 jt",
+        summary: "Android 14, RAM 1GB / ROM 16GB, 400 ANSI, kontras 20.000:1, dudukan gimbal putar, Wi-Fi 6, BT 5.4, speaker stereo 2x5W, garansi 3 bulan.",
+        desc: "Cocok jika anggaran boleh naik sedikit demi warna lebih pekat saat adegan gelap, suara bawaan lebih lantang tanpa speaker luar, dan sudut putar fleksibel."
+      }
+    };
+
+    const questions = [
+      {
+        q: "1. Apakah proyektor akan sering disambungkan ke laptop, konsol game, atau TV box?",
+        help: "Kabel HDMI memberi gambar langsung tanpa jeda Wi-Fi. Tanpa HDMI, koneksi mengandalkan Wi-Fi mirroring atau media penyimpanan USB.",
+        options: [
+          { key: "A", text: "Ya, sering colok laptop/konsol via kabel HDMI", weights: { C: 2, D: 2, B: 1, E: 1, A: -2 } },
+          { key: "B", text: "Jarang, lebih sering pakai Wi-Fi dari HP", weights: { A: 2, C: 1, D: 1, B: 1, E: 1 } },
+          { key: "C", text: "Tidak pernah, langsung pakai aplikasi di proyektor", weights: { A: 2, B: 2, E: 1, D: 1, C: 1 } },
+          { key: "D", text: "Lebih sering putar file dari flashdisk / harddisk", weights: { A: 2, D: 1, C: 1, B: 1, E: 1 } }
+        ]
+      },
+      {
+        q: "2. Bagaimana kondisi pencahayaan ruangan saat menonton?",
+        help: "Nilai ANSI lumens yang lebih tinggi membantu gambar tetap terlihat jelas ketika ruangan belum gelap total.",
+        options: [
+          { key: "A", text: "Selalu gelap total (lampu mati semua)", weights: { B: 2, D: 2, A: 1, C: 1, E: 1 } },
+          { key: "B", text: "Agak redup / ada sedikit cahaya lampu tidur", weights: { D: 2, A: 2, C: 2, E: 2, B: 0 } },
+          { key: "C", text: "Kurang gelap / masih ada cahaya dari luar", weights: { A: 2, C: 2, E: 2, D: 0, B: -1 } },
+          { key: "D", text: "Fleksibel, kadang di kamar gelap dan kadang agak terang", weights: { A: 2, C: 2, E: 1, D: 1, B: 0 } }
+        ]
+      },
+      {
+        q: "3. Seberapa luas jarak dari posisi proyektor ke dinding?",
+        help: "Rasio lempar (throw ratio) menentukan seberapa jauh proyektor perlu diletakkan untuk mendapatkan ukuran layar tertentu.",
+        options: [
+          { key: "A", text: "Kamar sempit, jarak ke dinding dekat (±1–1,5 m)", weights: { C: 3, D: 1, A: 0, B: 1, E: 0 } },
+          { key: "B", text: "Kamar ukuran sedang (±1,5–2,5 m)", weights: { A: 2, C: 2, D: 2, B: 1, E: 2 } },
+          { key: "C", text: "Ruangan luas (>2,5 m) untuk layar besar", weights: { A: 2, E: 2, C: 0, D: 1, B: 1 } },
+          { key: "D", text: "Sering dipindah-pindah atau dibawa bepergian", weights: { D: 2, A: 1, C: 1, B: 1, E: 0 } }
+        ]
+      },
+      {
+        q: "4. Di mana posisi proyektor akan diletakkan?",
+        help: "Penempatan di samping kasur membutuhkan koreksi kemiringan horizontal, sedangkan fokus elektrik memudahkan atur ketajaman dari remote.",
+        options: [
+          { key: "A", text: "Di meja samping kasur (posisi agak menyamping)", weights: { A: 3, D: 1, C: 1, E: 1, B: 1 } },
+          { key: "B", text: "Di depan layar, tapi ingin atur fokus pakai remote", weights: { A: 2, D: 2, B: 2, C: 0, E: 0 } },
+          { key: "C", text: "Mengarah ke langit-langit (plafon) sambil rebahan", weights: { E: 2, A: 2, D: 1, C: 1, B: 1 } },
+          { key: "D", text: "Tidak masalah putar fokus manual di lensa", weights: { C: 2, E: 1, A: 1, D: 1, B: 1 } }
+        ]
+      },
+      {
+        q: "5. Apa prioritas utama kamu soal sistem dan aplikasi?",
+        help: "RAM lebih besar membantu kelancaran berpindah menu, sementara sistem yang siap pakai mengurangi kebutuhan penyesuaian awal.",
+        options: [
+          { key: "A", text: "Performa menu responsif (RAM 2GB & ROM 16GB)", weights: { A: 3, E: 1, C: 1, D: 1, B: 0 } },
+          { key: "B", text: "Aplikasi streaming bawaan langsung lancar tanpa ribet", weights: { B: 3, A: 1, C: 1, D: 1, E: 1 } },
+          { key: "C", text: "Versi Android terbaru & konektivitas Wi-Fi 6", weights: { C: 2, D: 2, E: 2, A: 1, B: 0 } },
+          { key: "D", text: "Pemakaian dasar saja (YouTube & mirroring sesekali)", weights: { D: 2, B: 2, A: 1, C: 1, E: 1 } }
+        ]
+      },
+      {
+        q: "6. Bagaimana kebutuhan audio / suara saat menonton?",
+        help: "Daya watt speaker dan konfigurasi stereo memengaruhi kekuatan suara jika tidak memakai speaker luar.",
+        options: [
+          { key: "A", text: "Butuh suara bawaan paling lantang & stereo", weights: { E: 3, D: 2, A: 1, C: 0, B: 0 } },
+          { key: "B", text: "Suara bawaan cukup untuk kamar pribadi", weights: { A: 2, D: 2, C: 1, B: 1, E: 1 } },
+          { key: "C", text: "Sudah punya speaker Bluetooth / speaker eksternal", weights: { A: 2, C: 2, E: 2, D: 1, B: 1 } },
+          { key: "D", text: "Tidak terlalu mempermasalahkan volume bawaan", weights: { B: 2, C: 1, D: 1, A: 1, E: 1 } }
+        ]
+      },
+      {
+        q: "7. Mana yang lebih penting soal harga dan masa garansi?",
+        help: "Sebagian unit berada di bawah Rp1 juta dengan garansi 3 bulan hingga 1 tahun, sementara satu unit berada di atas Rp1 juta.",
+        options: [
+          { key: "A", text: "Wajib di bawah Rp1 juta & garansi 1 tahun", weights: { A: 2, B: 2, C: 2, D: 0, E: -2 } },
+          { key: "B", text: "Harga paling hemat di bawah Rp900 ribuan", weights: { D: 3, A: 1, C: 1, B: 0, E: -2 } },
+          { key: "C", text: "Boleh lewat Rp1 juta asal kualitas gambar & suara naik", weights: { E: 3, A: 1, C: 1, D: 0, B: 0 } },
+          { key: "D", text: "Utamakan garansi 1 tahun dengan port HDMI", weights: { B: 2, C: 2, A: 0, D: 0, E: 0 } }
+        ]
+      }
+    ];
+
+    const answers = {};
+    const formEl = document.getElementById("quizForm");
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+    const submitBtn = document.getElementById("submitBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const resultSection = document.getElementById("resultSection");
+
+    function renderQuiz() {
+      formEl.innerHTML = "";
+      questions.forEach((item, qIdx) => {
+        const card = document.createElement("div");
+        card.className = "card bg-base-100 shadow-sm border border-base-300";
+        const optionsHtml = item.options.map((opt) => `
+          <label class="flex items-start gap-3 p-3 rounded-lg border border-base-300 hover:border-primary cursor-pointer transition">
+            <input type="radio" name="q${qIdx}" value="${opt.key}" class="radio radio-primary mt-0.5" />
+            <span class="text-sm"><strong class="mr-1">${opt.key}.</strong>${opt.text}</span>
+          </label>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="card-body gap-3">
+            <h2 class="font-semibold text-base sm:text-lg">${item.q}</h2>
+            <p class="text-xs sm:text-sm text-base-content/70 bg-base-200 p-2.5 rounded-lg">${item.help}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+          </div>
+        `;
+        formEl.appendChild(card);
+      });
+
+      formEl.addEventListener("change", (e) => {
+        if (e.target.type === "radio") {
+          const idx = Number(e.target.name.replace("q", ""));
+          answers[idx] = e.target.value;
+          updateProgress();
+        }
+      });
+    }
+
+    function updateProgress() {
+      const count = Object.keys(answers).length;
+      progressBar.value = count;
+      progressText.textContent = `${count} / ${questions.length} Terjawab`;
+      submitBtn.disabled = count !== questions.length;
+    }
+
+    function calculateResult() {
+      const totals = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+      questions.forEach((item, qIdx) => {
+        const chosenKey = answers[qIdx];
+        const chosenOpt = item.options.find((o) => o.key === chosenKey);
+        if (chosenOpt) {
+          Object.entries(chosenOpt.weights).forEach(([unitKey, pts]) => {
+            totals[unitKey] += pts;
+          });
+        }
+      });
+
+      const ranked = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+      const [bestKey, bestScore] = ranked[0];
+      const bestUnit = units[bestKey];
+
+      document.getElementById("winnerTitle").textContent = `${bestUnit.name} (${bestUnit.price})`;
+      document.getElementById("winnerScore").textContent = `${bestScore} pts`;
+      document.getElementById("winnerDesc").textContent = bestUnit.desc;
+
+      const tbody = document.getElementById("scoreTableBody");
+      tbody.innerHTML = ranked.map(([key, score], idx) => `
+        <tr class="${idx === 0 ? "font-semibold bg-success/10" : ""}">
+          <td>Unit ${key}</td>
+          <td>${units[key].summary}</td>
+          <td class="whitespace-nowrap">${units[key].price}</td>
+          <td class="whitespace-nowrap">${score} pts</td>
+        </tr>
+      `).join("");
+
+      resultSection.classList.remove("hidden");
+      resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    submitBtn.addEventListener("click", calculateResult);
+
+    resetBtn.addEventListener("click", () => {
+      Object.keys(answers).forEach((k) => delete answers[k]);
+      formEl.reset();
+      updateProgress();
+      resultSection.classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
