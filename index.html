@@ -15,7 +15,7 @@
         <div class="badge badge-primary badge-outline w-fit">Kuis Interaktif • GitHub Pages</div>
         <h1 class="text-2xl sm:text-3xl font-bold mt-1">Pilih Proyektor Mini Android yang Paling Pas</h1>
         <p class="text-sm sm:text-base text-base-content/75">
-          Jawab 7 pertanyaan singkat berikut untuk menemukan profil unit proyektor mini Android (di bawah Rp1 jutaan hingga sedikit di atasnya) yang paling sesuai dengan kebutuhan pemakaian harianmu.
+          Jawab 7 pertanyaan singkat berikut untuk menemukan model proyektor mini terbaik (urut harga Rp873 ribu hingga Rp1,23 jutaan) yang paling sesuai dengan kebutuhan pemakaian harianmu.
         </p>
         <div class="pt-2">
           <div class="flex justify-between text-xs font-medium mb-1">
@@ -52,15 +52,15 @@
 
         <p id="winnerDesc" class="text-sm sm:text-base text-base-content/85"></p>
 
-        <div class="divider my-1">Ringkasan Poin Semua Unit</div>
+        <div class="divider my-1">Ringkasan Poin Semua Unit (Urut Harga)</div>
 
         <div class="overflow-x-auto">
           <table class="table table-zebra table-sm">
             <thead>
               <tr>
-                <th>Kode Unit</th>
+                <th>Produk</th>
                 <th>Profil Singkat</th>
-                <th>Kisaran Harga</th>
+                <th>Harga</th>
                 <th>Poin</th>
               </tr>
             </thead>
@@ -72,108 +72,128 @@
   </div>
 
   <script>
+    // Diurutkan berdasarkan harga termurah ke termahal
     const units = {
-      A: {
-        name: "ZENISKY MAX M10 — Performa Ngebut, Terang & Fleksibel",
-        price: "± Rp936 rb",
-        summary: "Android 13, RAM 2GB / ROM 16GB, 450 ANSI, Electric Focus, Auto Keystone Vertikal & Horizontal, 2x USB (tanpa port HDMI), garansi 1 tahun.",
-        desc: "Paling pas kalau kamu ingin navigasi menu lancar (RAM 2GB), gambar terang di kamar kurang gelap, bisa ditaruh menyamping dari samping kasur, dan tidak butuh colokan kabel HDMI."
+      P1: {
+        name: "XGODY A2",
+        priceNum: 873080,
+        price: "Rp873.080",
+        summary: "720p Native, Android 14, RAM 1GB/8GB, 300 ANSI, Electronic Focus & Auto Keystone, HDMI, USB, Wi-Fi 6, BT 5.0, speaker 2x3W, garansi 3 bulan.",
+        desc: "Pilihan paling ekonomis di bawah Rp900 ribuan yang sudah dilengkapi fokus elektrik via remote, port HDMI, Wi-Fi 6, speaker ganda, dan bobot ringan 0,8 kg."
       },
-      B: {
-        name: "Eroc Magic Pro — Praktis & Aplikasi Streaming Stabil",
-        price: "± Rp999 rb",
-        summary: "Android 9, RAM 1GB / ROM 8GB, 250 ANSI, Electric Focus & Keystone, HDMI, Wi-Fi 2.4G, BT 5.0, garansi 1 tahun.",
-        desc: "Cocok buat pemula yang ingin pengalaman streaming bawaan langsung berjalan mulus tanpa ribet utak-atik pengaturan, dengan dukungan garansi 1 tahun."
+      P2: {
+        name: "ZENISKY MAX M10",
+        priceNum: 936033,
+        price: "Rp936.033",
+        summary: "720p Native, Android 13, RAM 2GB/16GB, 450 ANSI, Electric Focus, Keystone Vertikal & Horizontal ±30°, 2x USB (tanpa HDMI), speaker 5W, garansi 1 tahun.",
+        desc: "Paling ngebut dan fleksibel di bawah Rp1 juta berkat RAM 2GB/16GB, kecerahan tinggi 450 ANSI, koreksi layar menyamping (horizontal), serta garansi 1 tahun (catatan: tanpa port HDMI)."
       },
-      C: {
-        name: "ZENISKY MAX M15 — Jarak Tembak Pendek (Kamar Sempit)",
-        price: "± Rp958 rb",
-        summary: "Android 14, RAM 1GB / ROM 8GB, 450 ANSI, Throw Ratio 0.9:1, Auto Keystone, Manual Focus, HDMI, Wi-Fi 6, BT 5.4, garansi 1 tahun.",
-        desc: "Pilihan tepat untuk kamar tidur atau kamar kos sempit karena jarak dekat ke dinding sudah bisa menghasilkan layar lebar, terang, dan punya port HDMI."
+      P3: {
+        name: "ZENISKY MAX M15",
+        priceNum: 958548,
+        price: "Rp958.548",
+        summary: "720p Native, Android 14, RAM 1GB/8GB, 450 ANSI, Throw Ratio 0.9:1, Auto Keystone, Manual Focus, HDMI, USB, Wi-Fi 6, BT 5.4, speaker 3W, garansi 1 tahun.",
+        desc: "Solusi terbaik untuk kamar kos atau kamar tidur sempit karena rasio tembak dekat (0.9:1) sudah menghasilkan layar besar dan terang 450 ANSI lengkap dengan port HDMI."
       },
-      D: {
-        name: "XGODY A2 — Ekonomis dengan Electric Focus & HDMI",
-        price: "± Rp873 rb",
-        summary: "Android 14, RAM 1GB / ROM 8GB, 300 ANSI, Electronic Focus & Auto Keystone, HDMI, USB, Wi-Fi 6, BT 5.0, speaker 2x3W, garansi 3 bulan.",
-        desc: "Menarik untuk anggaran paling hemat di bawah Rp900 ribuan namun tetap menyediakan fokus via remote, port HDMI, bodi ringan (0,8 kg), dan speaker ganda."
+      P4: {
+        name: "Eroc Magic Pro",
+        priceNum: 999000,
+        price: "Rp999.000",
+        summary: "720p Native, Android 9 (AOSP), RAM 1GB/8GB, 250 ANSI, Electric Focus & Keystone, HDMI, Wi-Fi 2.4G, BT 5.0, Netflix/YouTube resmi, garansi 1 tahun.",
+        desc: "Paling aman untuk pemula yang tidak mau pusing setting aplikasi karena merek resmi dengan dukungan Netflix & YouTube stabil serta garansi 1 tahun."
       },
-      E: {
-        name: "XGODY Gimbal A1 — Kontras Tinggi & Audio Stereo Lantang",
-        price: "± Rp1,195 jt",
-        summary: "Android 14, RAM 1GB / ROM 16GB, 400 ANSI, kontras 20.000:1, dudukan gimbal putar, Wi-Fi 6, BT 5.4, speaker stereo 2x5W, garansi 3 bulan.",
-        desc: "Cocok jika anggaran boleh naik sedikit demi warna lebih pekat saat adegan gelap, suara bawaan lebih lantang tanpa speaker luar, dan sudut putar fleksibel."
+      P5: {
+        name: "RD-880 (Cinex Go Series)",
+        priceNum: 1189000,
+        price: "Rp1.189.000",
+        summary: "720p Native, non-smart/multimedia player (1x HDMI, 2x USB, Audio Out), 160 ANSI, Throw Ratio 1.25:1, bobot 1,1 kg, garansi 2 tahun.",
+        desc: "Cocok bagi pengguna yang tidak butuh sistem Android bawaan dan mengutamakan garansi terpanjang (2 tahun) untuk memutar media dari laptop HDMI atau harddisk/flashdisk hingga 1TB."
+      },
+      P6: {
+        name: "XGODY Gimbal A1",
+        priceNum: 1195080,
+        price: "Rp1.195.080",
+        summary: "720p Native, Android 14, RAM 1GB/16GB, 400 ANSI, kontras 20.000:1, dudukan gimbal putar, Wi-Fi 6, BT 5.4, speaker stereo 2x5W, garansi 3 bulan.",
+        desc: "Unggul untuk sensasi nonton sinematik berkat rasio kontras tinggi 20.000:1, speaker stereo lantang 10W, umur lampu 50.000 jam, dan dudukan gimbal yang mudah diarahkan ke plafon."
+      },
+      P7: {
+        name: "ZENISKY SUPER S20",
+        priceNum: 1234548,
+        price: "Rp1.234.548",
+        summary: "1080p Full HD Native, Android 14, RAM 1GB/8GB, 450 ANSI, Throw Ratio 0.8:1, Auto Focus & Auto Keystone, HDMI, USB, Wi-Fi 6, BT 5.4, garansi 1 tahun.",
+        desc: "Spesifikasi visual paling tajam di daftar ini karena sudah 1080p Full HD asli, punya Auto Focus otomatis penuh, jarak tembak super dekat (0.8:1), serta kecerahan 450 ANSI."
       }
     };
 
     const questions = [
       {
-        q: "1. Apakah proyektor akan sering disambungkan ke laptop, konsol game, atau TV box?",
-        help: "Kabel HDMI memberi gambar langsung tanpa jeda Wi-Fi. Tanpa HDMI, koneksi mengandalkan Wi-Fi mirroring atau media penyimpanan USB.",
+        q: "1. Berapa batas anggaran maksimal yang kamu siapkan?",
+        help: "Pilihan dibagi menjadi kategori di bawah Rp1 juta dan kategori Rp1,18–1,23 jutaan untuk fitur ekstra seperti resolusi Full HD atau garansi 2 tahun.",
         options: [
-          { key: "A", text: "Ya, sering colok laptop/konsol via kabel HDMI", weights: { C: 2, D: 2, B: 1, E: 1, A: -2 } },
-          { key: "B", text: "Jarang, lebih sering pakai Wi-Fi dari HP", weights: { A: 2, C: 1, D: 1, B: 1, E: 1 } },
-          { key: "C", text: "Tidak pernah, langsung pakai aplikasi di proyektor", weights: { A: 2, B: 2, E: 1, D: 1, C: 1 } },
-          { key: "D", text: "Lebih sering putar file dari flashdisk / harddisk", weights: { A: 2, D: 1, C: 1, B: 1, E: 1 } }
+          { key: "A", text: "Paling hemat, maksimal di bawah Rp900 ribuan", weights: { P1: 3, P2: 1, P3: 0, P4: 0, P5: -3, P6: -3, P7: -3 } },
+          { key: "B", text: "Wajib di bawah Rp1 juta (maksimal Rp999 ribu)", weights: { P2: 2, P3: 2, P4: 2, P1: 2, P5: -3, P6: -3, P7: -3 } },
+          { key: "C", text: "Bisa naik ke Rp1,18–1,23 jutaan asal spek jauh lebih tinggi", weights: { P7: 3, P6: 3, P5: 2, P2: 0, P3: 0, P4: 0, P1: 0 } },
+          { key: "D", text: "Fleksibel, yang penting sesuai kebutuhan utama", weights: { P2: 1, P3: 1, P4: 1, P1: 1, P5: 1, P6: 1, P7: 1 } }
         ]
       },
       {
-        q: "2. Bagaimana kondisi pencahayaan ruangan saat menonton?",
-        help: "Nilai ANSI lumens yang lebih tinggi membantu gambar tetap terlihat jelas ketika ruangan belum gelap total.",
+        q: "2. Bagaimana cara utama kamu memutar video atau film?",
+        help: "Sebagian besar unit memakai OS Android bawaan, sedangkan RD-880 fokus sebagai pemutar multimedia via kabel HDMI dan USB harddisk/flashdisk.",
         options: [
-          { key: "A", text: "Selalu gelap total (lampu mati semua)", weights: { B: 2, D: 2, A: 1, C: 1, E: 1 } },
-          { key: "B", text: "Agak redup / ada sedikit cahaya lampu tidur", weights: { D: 2, A: 2, C: 2, E: 2, B: 0 } },
-          { key: "C", text: "Kurang gelap / masih ada cahaya dari luar", weights: { A: 2, C: 2, E: 2, D: 0, B: -1 } },
-          { key: "D", text: "Fleksibel, kadang di kamar gelap dan kadang agak terang", weights: { A: 2, C: 2, E: 1, D: 1, B: 0 } }
+          { key: "A", text: "Langsung dari aplikasi Android bawaan proyektor (YouTube/Netflix)", weights: { P2: 2, P4: 3, P3: 2, P1: 2, P6: 2, P7: 2, P5: -3 } },
+          { key: "B", text: "Sering colok laptop, PC, konsol game, atau TV Box via HDMI", weights: { P7: 2, P3: 2, P1: 2, P4: 2, P5: 2, P6: 1, P2: -3 } },
+          { key: "C", text: "Hanya putar file film dari flashdisk / harddisk eksternal", weights: { P5: 3, P2: 2, P1: 1, P3: 1, P4: 1, P6: 1, P7: 1 } },
+          { key: "D", text: "Screen mirroring nirkabel dari HP Android atau iPhone", weights: { P2: 2, P3: 2, P1: 2, P6: 2, P7: 2, P4: 1, P5: -2 } }
         ]
       },
       {
-        q: "3. Seberapa luas jarak dari posisi proyektor ke dinding?",
-        help: "Rasio lempar (throw ratio) menentukan seberapa jauh proyektor perlu diletakkan untuk mendapatkan ukuran layar tertentu.",
+        q: "3. Seberapa tajam kualitas gambar dan tingkat gelap ruangan yang kamu inginkan?",
+        help: "Resolusi 1080p Native lebih tajam daripada 720p, dan 400–450 ANSI jauh lebih tahan cahaya dibanding 160–250 ANSI.",
         options: [
-          { key: "A", text: "Kamar sempit, jarak ke dinding dekat (±1–1,5 m)", weights: { C: 3, D: 1, A: 0, B: 1, E: 0 } },
-          { key: "B", text: "Kamar ukuran sedang (±1,5–2,5 m)", weights: { A: 2, C: 2, D: 2, B: 1, E: 2 } },
-          { key: "C", text: "Ruangan luas (>2,5 m) untuk layar besar", weights: { A: 2, E: 2, C: 0, D: 1, B: 1 } },
-          { key: "D", text: "Sering dipindah-pindah atau dibawa bepergian", weights: { D: 2, A: 1, C: 1, B: 1, E: 0 } }
+          { key: "A", text: "Wajib 1080p Full HD asli & sangat terang (450 ANSI)", weights: { P7: 4, P2: 1, P3: 1, P6: 1, P1: 0, P4: -1, P5: -2 } },
+          { key: "B", text: "Cukup 720p HD, tapi harus tetap terang (400–450 ANSI)", weights: { P2: 3, P3: 3, P6: 3, P7: 2, P1: 1, P4: -1, P5: -2 } },
+          { key: "C", text: "Kontras pekat untuk adegan film malam hari (20.000:1)", weights: { P6: 4, P7: 1, P2: 1, P3: 1, P1: 1, P4: 0, P5: 0 } },
+          { key: "D", text: "Dipakai di kamar gelap total, kecerahan standar sudah cukup", weights: { P4: 2, P5: 2, P1: 2, P2: 1, P3: 1, P6: 1, P7: 1 } }
         ]
       },
       {
-        q: "4. Di mana posisi proyektor akan diletakkan?",
-        help: "Penempatan di samping kasur membutuhkan koreksi kemiringan horizontal, sedangkan fokus elektrik memudahkan atur ketajaman dari remote.",
+        q: "4. Seberapa luas jarak dari proyektor ke tembok kamar?",
+        help: "Throw ratio kecil (0.8:1 atau 0.9:1) memungkinkan layar lebar meski proyektor diletakkan sangat dekat dengan dinding.",
         options: [
-          { key: "A", text: "Di meja samping kasur (posisi agak menyamping)", weights: { A: 3, D: 1, C: 1, E: 1, B: 1 } },
-          { key: "B", text: "Di depan layar, tapi ingin atur fokus pakai remote", weights: { A: 2, D: 2, B: 2, C: 0, E: 0 } },
-          { key: "C", text: "Mengarah ke langit-langit (plafon) sambil rebahan", weights: { E: 2, A: 2, D: 1, C: 1, B: 1 } },
-          { key: "D", text: "Tidak masalah putar fokus manual di lensa", weights: { C: 2, E: 1, A: 1, D: 1, B: 1 } }
+          { key: "A", text: "Kamar sempit sekali, jarak ke tembok hanya 0,6–1,5 meter", weights: { P7: 3, P3: 3, P1: 1, P4: 1, P5: 0, P6: 1, P2: 0 } },
+          { key: "B", text: "Kamar ukuran standar (±1,5–2,5 meter)", weights: { P2: 2, P3: 2, P1: 2, P4: 2, P5: 2, P6: 2, P7: 2 } },
+          { key: "C", text: "Ruangan luas (>2,5 meter) untuk layar maksimal hingga 200 inci", weights: { P2: 2, P6: 2, P4: 1, P1: 1, P5: 1, P3: 0, P7: 0 } },
+          { key: "D", text: "Sering dibawa pindah-pindah atau traveling (bobot ringan)", weights: { P1: 3, P5: 2, P3: 1, P2: 1, P4: 1, P6: 1, P7: 1 } }
         ]
       },
       {
-        q: "5. Apa prioritas utama kamu soal sistem dan aplikasi?",
-        help: "RAM lebih besar membantu kelancaran berpindah menu, sementara sistem yang siap pakai mengurangi kebutuhan penyesuaian awal.",
+        q: "5. Kemudahan pengaturan fokus dan posisi layar seperti apa yang kamu butuhkan?",
+        help: "Auto Focus menajamkan gambar otomatis tanpa disentuh, Electric Focus diatur lewat remote, dan Keystone Horizontal meluruskan layar miring dari samping.",
         options: [
-          { key: "A", text: "Performa menu responsif (RAM 2GB & ROM 16GB)", weights: { A: 3, E: 1, C: 1, D: 1, B: 0 } },
-          { key: "B", text: "Aplikasi streaming bawaan langsung lancar tanpa ribet", weights: { B: 3, A: 1, C: 1, D: 1, E: 1 } },
-          { key: "C", text: "Versi Android terbaru & konektivitas Wi-Fi 6", weights: { C: 2, D: 2, E: 2, A: 1, B: 0 } },
-          { key: "D", text: "Pemakaian dasar saja (YouTube & mirroring sesekali)", weights: { D: 2, B: 2, A: 1, C: 1, E: 1 } }
+          { key: "A", text: "Serba otomatis penuh (Auto Focus & Auto Keystone)", weights: { P7: 4, P2: 1, P1: 1, P4: 1, P3: 0, P6: 0, P5: -1 } },
+          { key: "B", text: "Ditaruh menyamping di sebelah kasur (butuh Keystone Horizontal)", weights: { P2: 4, P1: 1, P3: 1, P4: 1, P6: 1, P7: 1, P5: 0 } },
+          { key: "C", text: "Atur ketajaman lewat tombol remote (Electric Focus)", weights: { P2: 2, P4: 2, P1: 2, P7: 2, P3: 0, P6: 0, P5: -1 } },
+          { key: "D", text: "Diarahkan ke plafon kamar pakai dudukan gimbal fleksibel", weights: { P6: 3, P2: 2, P1: 1, P3: 1, P4: 1, P7: 1, P5: 0 } }
         ]
       },
       {
-        q: "6. Bagaimana kebutuhan audio / suara saat menonton?",
-        help: "Daya watt speaker dan konfigurasi stereo memengaruhi kekuatan suara jika tidak memakai speaker luar.",
+        q: "6. Apa prioritasmu pada kecepatan sistem dan kualitas suara bawaan?",
+        help: "RAM 2GB membuat menu lebih mulus, sedangkan speaker stereo 2x5W memberikan suara jauh lebih bertenaga dibanding speaker tunggal 3W.",
         options: [
-          { key: "A", text: "Butuh suara bawaan paling lantang & stereo", weights: { E: 3, D: 2, A: 1, C: 0, B: 0 } },
-          { key: "B", text: "Suara bawaan cukup untuk kamar pribadi", weights: { A: 2, D: 2, C: 1, B: 1, E: 1 } },
-          { key: "C", text: "Sudah punya speaker Bluetooth / speaker eksternal", weights: { A: 2, C: 2, E: 2, D: 1, B: 1 } },
-          { key: "D", text: "Tidak terlalu mempermasalahkan volume bawaan", weights: { B: 2, C: 1, D: 1, A: 1, E: 1 } }
+          { key: "A", text: "Menu Android paling responsif & lega (RAM 2GB / ROM 16GB)", weights: { P2: 4, P6: 1, P3: 1, P7: 1, P1: 1, P4: 0, P5: -2 } },
+          { key: "B", text: "Suara bawaan paling lantang & stereo tanpa speaker luar", weights: { P6: 4, P1: 2, P2: 2, P3: 0, P4: 0, P7: 0, P5: 0 } },
+          { key: "C", text: "Aplikasi streaming bawaan paling stabil tanpa ribet setting", weights: { P4: 4, P2: 1, P3: 1, P1: 1, P6: 1, P7: 1, P5: -2 } },
+          { key: "D", text: "Sudah memakai speaker eksternal / Bluetooth audio", weights: { P7: 2, P3: 2, P2: 2, P6: 2, P1: 1, P5: 1, P4: 1 } }
         ]
       },
       {
-        q: "7. Mana yang lebih penting soal harga dan masa garansi?",
-        help: "Sebagian unit berada di bawah Rp1 juta dengan garansi 3 bulan hingga 1 tahun, sementara satu unit berada di atas Rp1 juta.",
+        q: "7. Seberapa penting perlindungan masa garansi jangka panjang bagimu?",
+        help: "Masa garansi berkisar dari 3 bulan (seri XGODY), 1 tahun (Zenisky & Eroc), hingga 2 tahun (RD-880 Cinex Go Series).",
         options: [
-          { key: "A", text: "Wajib di bawah Rp1 juta & garansi 1 tahun", weights: { A: 2, B: 2, C: 2, D: 0, E: -2 } },
-          { key: "B", text: "Harga paling hemat di bawah Rp900 ribuan", weights: { D: 3, A: 1, C: 1, B: 0, E: -2 } },
-          { key: "C", text: "Boleh lewat Rp1 juta asal kualitas gambar & suara naik", weights: { E: 3, A: 1, C: 1, D: 0, B: 0 } },
-          { key: "D", text: "Utamakan garansi 1 tahun dengan port HDMI", weights: { B: 2, C: 2, A: 0, D: 0, E: 0 } }
+          { key: "A", text: "Wajib garansi paling panjang (2 tahun)", weights: { P5: 4, P2: 1, P3: 1, P4: 1, P7: 1, P1: -2, P6: -2 } },
+          { key: "B", text: "Minimal garansi 1 tahun agar tenang dipakai jangka panjang", weights: { P2: 2, P3: 2, P4: 2, P7: 2, P5: 2, P1: -2, P6: -2 } },
+          { key: "C", text: "Garansi 3 bulan tidak masalah asal harga hemat / spek tinggi", weights: { P1: 2, P6: 2, P2: 1, P3: 1, P4: 1, P7: 1, P5: 1 } },
+          { key: "D", text: "Mengutamakan reputasi merek resmi dengan garansi 1 tahun", weights: { P4: 3, P2: 2, P3: 2, P7: 2, P5: 1, P1: -1, P6: -1 } }
         ]
       }
     ];
@@ -225,7 +245,7 @@
     }
 
     function calculateResult() {
-      const totals = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+      const totals = { P1: 0, P2: 0, P3: 0, P4: 0, P5: 0, P6: 0, P7: 0 };
       questions.forEach((item, qIdx) => {
         const chosenKey = answers[qIdx];
         const chosenOpt = item.options.find((o) => o.key === chosenKey);
@@ -236,21 +256,28 @@
         }
       });
 
-      const ranked = Object.entries(totals).sort((a, b) => b[1] - a[1]);
-      const [bestKey, bestScore] = ranked[0];
+      // Urutkan pemenang berdasarkan poin tertinggi; jika seri, pilih harga lebih murah
+      const rankedByScore = Object.entries(totals).sort((a, b) => {
+        if (b[1] !== a[1]) return b[1] - a[1];
+        return units[a[0]].priceNum - units[b[0]].priceNum;
+      });
+
+      const [bestKey, bestScore] = rankedByScore[0];
       const bestUnit = units[bestKey];
 
       document.getElementById("winnerTitle").textContent = `${bestUnit.name} (${bestUnit.price})`;
       document.getElementById("winnerScore").textContent = `${bestScore} pts`;
       document.getElementById("winnerDesc").textContent = bestUnit.desc;
 
+      // Tabel ringkasan tetap diurutkan berdasarkan harga termurah ke termahal
+      const sortedByPrice = Object.keys(units).sort((a, b) => units[a].priceNum - units[b].priceNum);
       const tbody = document.getElementById("scoreTableBody");
-      tbody.innerHTML = ranked.map(([key, score], idx) => `
-        <tr class="${idx === 0 ? "font-semibold bg-success/10" : ""}">
-          <td>Unit ${key}</td>
+      tbody.innerHTML = sortedByPrice.map((key) => `
+        <tr class="${key === bestKey ? "font-semibold bg-success/10" : ""}">
+          <td class="whitespace-nowrap">${units[key].name}</td>
           <td>${units[key].summary}</td>
           <td class="whitespace-nowrap">${units[key].price}</td>
-          <td class="whitespace-nowrap">${score} pts</td>
+          <td class="whitespace-nowrap">${totals[key]} pts</td>
         </tr>
       `).join("");
 
